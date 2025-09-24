@@ -1,0 +1,261 @@
+/*
+  Temperature Converter – Responsive Styling
+  -------------------------------------------------
+  This stylesheet defines a mobile‑first, accessible layout for the
+  Temperature Converter application. It includes:
+  • CSS custom properties for colour palette and spacing.
+  • Flexbox centring of the main content.
+  • Consistent styling for form controls with focus/validation states.
+  • Responsive inline layout for screens ≥ 600px.
+  • Media queries for font‑size and padding adjustments on mobile.
+  • Dark‑mode support via prefers‑color‑scheme.
+*/
+
+/* -------------------------------------------------------------------------- */
+/* 1. Root variables – colour palette and spacing                              */
+/* -------------------------------------------------------------------------- */
+:root {
+  /* Colour palette */
+  --color-primary: #0066cc;
+  --color-primary-hover: #0055aa;
+  --color-background: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-text: #222222;
+  --color-muted: #666666;
+  --color-error: #d93025; /* red for validation errors */
+  --color-border: #cccccc;
+  --color-focus: #66afe9;
+
+  /* Spacing */
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem; /* 16px */
+  --font-size-large: 1.25rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Dark mode adjustments                                                    */
+/* -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #1e1e1e;
+    --color-surface: #2c2c2c;
+    --color-text: #e0e0e0;
+    --color-border: #555555;
+    --color-primary: #3399ff;
+    --color-primary-hover: #2277dd;
+    --color-focus: #88c0d0;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Global resets & base styles                                             */
+/* -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+body {
+  /* Center the main content both vertically and horizontally */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-lg) var(--space-md);
+  gap: var(--space-lg);
+}
+
+header,
+footer {
+  text-align: center;
+}
+
+main {
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Form layout – mobile first (stacked)                                    */
+/* -------------------------------------------------------------------------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group,
+.radio-group,
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-bottom: var(--space-xxs);
+}
+
+/* Input fields */
+input[type="text"] {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px rgba(102, 175, 233, 0.3);
+}
+
+/* Radio inputs – keep native appearance but ensure spacing */
+input[type="radio"] {
+  margin-right: var(--space-xxs);
+}
+
+/* Fieldset & legend */
+fieldset {
+  border: 1px solid var(--color-border);
+  padding: var(--space-md);
+  border-radius: 0.25rem;
+}
+
+legend {
+  padding: 0 var(--space-sm);
+  font-weight: 600;
+}
+
+/* Buttons */
+button {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+button:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button[type="reset"] {
+  background-color: var(--color-muted);
+}
+
+button[type="reset"]:hover {
+  background-color: #555555;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Responsive layout – ≥600px (inline)                                    */
+/* -------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .form-group,
+  .radio-group,
+  .button-group {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .form-group label {
+    margin-bottom: 0;
+    min-width: 8rem;
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .radio-group {
+    flex-direction: row;
+  }
+
+  .button-group {
+    justify-content: flex-start;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Mobile‑first typography & spacing tweaks                               */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 400px) {
+  html {
+    font-size: 0.875rem; /* 14px */
+  }
+
+  main {
+    padding: var(--space-md);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. Validation error feedback                                               */
+/* -------------------------------------------------------------------------- */
+.error {
+  border-color: var(--color-error) !important;
+  box-shadow: 0 0 0 2px rgba(217, 48, 37, 0.2);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 8. Result section styling                                                  */
+/* -------------------------------------------------------------------------- */
+#result {
+  margin-top: var(--space-lg);
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  color: var(--color-primary);
+  min-height: 2rem; /* reserve space */
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. Footer styling                                                          */
+/* -------------------------------------------------------------------------- */
+footer {
+  margin-top: auto;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}

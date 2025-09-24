@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header role="banner">
+        <h1>Temperature Converter</h1>
+    </header>
+    <main role="main">
+        <form id="converter-form" aria-label="Temperature conversion form">
+            <div class="form-group">
+                <label for="temp-input">Temperature:</label>
+                <input type="text" id="temp-input" name="temp" placeholder="Enter value" required aria-required="true" />
+            </div>
+            <fieldset>
+                <legend>Conversion direction</legend>
+                <div class="radio-group">
+                    <input type="radio" id="c-to-f" name="direction" value="c2f" checked />
+                    <label for="c-to-f">Celsius → Fahrenheit</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" id="f-to-c" name="direction" value="f2c" />
+                    <label for="f-to-c">Fahrenheit → Celsius</label>
+                </div>
+            </fieldset>
+            <div class="button-group">
+                <button type="button" id="convert-btn">Convert</button>
+                <button type="reset" id="clear-btn">Clear</button>
+            </div>
+        </form>
+        <section id="result" aria-live="polite" role="region" aria-label="Conversion result"></section>
+    </main>
+    <footer role="contentinfo">
+        <p>&copy; 2025 Temperature Converter</p>
+    </footer>
+</body>
+</html>
